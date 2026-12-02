@@ -1,5 +1,5 @@
 {
-  "apps/docs/MAINTENANCE.md": "Replace obsolete monorepo operations with independent site CI, framework evidence ownership, and existing-host approval requirements.",
+  "apps/docs/MAINTENANCE.md": "Replace obsolete monorepo operations with independent site CI, pinned MDX verification, and exact-head standalone HTTP evidence; defer public hosting to separate approval.",
   "apps/docs/app/docs/[[...slug]]/page.tsx": "Replace sibling-monorepo manifest reads with revision-bound immutable inventory; clarify source versions.",
   "apps/docs/content/docs/governance/en-ko-sync.mdx": "Preserve the Book series link at its migrated fluo-books repository path.",
   "apps/docs/content/docs/guides/first-feature.mdx": "Preserve the Book series link at its migrated fluo-books repository path.",

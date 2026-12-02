@@ -9,7 +9,8 @@
     "build": "pnpm --filter @fluo/docs build",
     "typecheck": "pnpm --filter @fluo/docs typecheck",
     "start": "pnpm --filter @fluo/docs start",
-    "verify": "node tooling/docs/verify-inventory.mjs && node tooling/docs/verify-package-guides.mjs && node tooling/docs/verify-docs-locale-parity.mjs && node --test tooling/docs/*.test.mjs",
+    "verify": "node tooling/docs/verify-inventory.mjs && node tooling/docs/verify-package-guides.mjs && node tooling/docs/verify-docs-locale-parity.mjs && node --test tooling/docs/*.test.mjs && pnpm verify:guides",
+    "verify:guides": "node tooling/docs/verify-guide-contracts.mjs",
     "package:site": "node tooling/docs/package-site.mjs",
     "smoke": "node tooling/docs/verify-site-artifact.mjs"
   },

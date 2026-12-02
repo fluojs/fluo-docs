@@ -19,7 +19,7 @@ jobs:
           version: '10.4.1'
       - name: Independent install
         run: pnpm install --frozen-lockfile
-      - name: Verify inventory and regressions
+      - name: Verify inventory, current site MDX against pinned framework source, and regressions
         run: pnpm verify
       - name: Reproduce pinned framework provenance (audit only)
         run: |

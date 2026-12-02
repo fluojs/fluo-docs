@@ -44,9 +44,13 @@ pnpm verify
 ```
 
 `verify` checks English-only publishing, package coverage/evidence references,
-the migrated inventory and navigation, and regression tests. `typecheck` and
-`build` are separate. Bilingual Books, shared contract checks and native
-runtime evidence are owned by the framework repository.
+the migrated inventory and navigation. Its `verify:guides` step fetches the
+exact framework commit in `framework-source.json`, installs its frozen
+dependencies in a temporary checkout, and tests the site's current MDX and
+learning-path fixtures there. It checks real public HTTP types, recipe and
+decorator boundaries, tutorial source copies and negative mutations. Neither
+site `typecheck` nor `build` needs the framework checkout. The canonical
+framework contracts and native runtime evidence remain with their owners.
 
 Machine checks do not pin prose or word counts. Do not remove a negative
 regression to make an inaccurate claim pass. If source behavior contradicts its
@@ -76,6 +80,13 @@ CI runs `node tooling/docs/verify-site-artifact.mjs --require-clean`: the packag
 all document routes and internal article links/anchors must resolve, legacy
 URLs must redirect, and search must return canonical English URLs.
 
+For the approved no-deploy split, removing the original framework site requires
+both successful independent CI on the exact destination commit and a local HTTP
+verification of a clean standalone artifact from that same commit. Retain the
+site and framework revisions, artifact manifest, route/link/redirect/search
+results, and CI identity together. A passing local run does not replace
+independent CI, and neither is evidence of a publicly deployed site.
+
 The smoke server defaults to port 4327; set `DOCS_SMOKE_PORT` if that port is
 already owned by another local process. Startup waits for the child server's
 ready event and all requests have deadlines. The verifier closes its own server.
@@ -94,9 +105,10 @@ publication and changelogs; this website workflow does not publish packages.
 
 ## Public promotion and rollback
 
-Public deployment requires the maintainer's explicit authorization and hosting
-target. This repository does not silently choose a hosting account or domain.
-See the repository README for the existing-host approval and verification procedure.
+Public promotion, live-origin checks and rollback are deferred and require the
+maintainer's separate authorization and a confirmed hosting target. This
+repository does not silently choose a hosting account or domain. See the
+repository README for the future deployment verification procedure.
 
 Run the approved immutable artifact with a supported Node version:
 

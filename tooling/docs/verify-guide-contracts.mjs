@@ -1,0 +1,60 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
+
+const site = resolve(import.meta.dirname, '../..');
+const { repository, revision } = JSON.parse(readFileSync(join(site, 'apps/docs/framework-source.json'), 'utf8'));
+assert.equal(repository, 'https://github.com/fluojs/fluo');
+assert.match(revision, /^[a-f0-9]{40}$/);
+
+// Only this disposable workspace contains framework implementation and dependencies.
+const workspace = mkdtempSync(join(tmpdir(), 'fluo-guide-contracts-'));
+const run = (command, args) => execFileSync(command, args, { cwd: workspace, stdio: 'inherit' });
+const gitOutput = (cwd, ...args) => execFileSync('git', args, { cwd, encoding: 'utf8' });
+const checkpoints = ['01-modules', '02-controllers', '03-providers', '04-validation', '05-serialization', '06-errors'];
+const learning = 'tooling/docs/fixtures/learning-path';
+const suites = [
+  ...['http-website-guide-snippets', 'tutorial-source', 'standard-decorator-docs', 'package-recipes']
+    .map((name) => `tooling/site-contracts/${name}.test.ts`),
+  ...checkpoints.map((stage) => `${learning}/${stage}.test.ts`),
+  `${learning}/generated/test/posts.e2e.test.ts`,
+];
+
+try {
+  run('git', ['init', '--quiet']);
+  run('git', ['-c', 'credential.helper=', 'fetch', '--depth=1', `${repository}.git`, revision]);
+  run('git', ['checkout', '--quiet', '--detach', 'FETCH_HEAD']);
+  assert.equal(gitOutput(workspace, 'rev-parse', 'HEAD').trim(), revision);
+  run('pnpm', ['install', '--frozen-lockfile']);
+
+  // Replace, never overlay: a page or fixture missing from this site must not
+  // resolve to its historical copy. Include edits and new non-ignored files.
+  const paths = ['apps/docs', learning, 'tooling/site-contracts'];
+  for (const path of paths) rmSync(join(workspace, path), { recursive: true, force: true });
+  const files = gitOutput(site, 'ls-files', '-z', '--cached', '--others', '--exclude-standard', '--', ...paths);
+  for (const file of files.split('\0').filter(Boolean)) {
+    mkdirSync(dirname(join(workspace, file)), { recursive: true });
+    copyFileSync(join(site, file), join(workspace, file));
+  }
+
+  run('pnpm', ['exec', 'tsc', '-p', 'tooling/site-contracts/tsconfig.json']);
+  run('pnpm', ['--filter', '@fluojs/cli', 'exec', 'tsx', join(workspace, 'tooling/site-contracts/scaffold-learning-path.mts')]);
+
+  const report = join(workspace, 'site-test-results.json');
+  run('pnpm', ['exec', 'vitest', 'run', '--project', 'tooling', '--reporter=default', '--reporter=json',
+    `--outputFile.json=${report}`, 'tooling/site-contracts/', `${learning}/`]);
+  const { testResults } = JSON.parse(readFileSync(report, 'utf8'));
+  for (const suite of suites) {
+    const result = testResults.find(({ name }) => name.endsWith(`/${suite}`));
+    assert.ok(result?.assertionResults.length, `No tests executed for ${suite}`);
+  }
+  for (const result of testResults) {
+    assert.ok(result.assertionResults.length, `Empty suite: ${result.name}`);
+    for (const test of result.assertionResults) assert.equal(test.status, 'passed', test.fullName);
+  }
+  console.log(`GUIDE_CONTRACTS_PASS framework=${revision} suites=${testResults.length}`);
+} finally {
+  rmSync(workspace, { force: true, recursive: true });
+}
