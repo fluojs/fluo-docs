@@ -117,6 +117,16 @@ ${source}\`\`\``;
     expect(diagnostics).not.toEqual([]);
   });
 
+  it('reports syntax errors in the separate First Feature DTO fence', () => {
+    const page = 'apps/docs/content/docs/guides/first-feature.mdx';
+    const dto = codeSnippets(page)[1];
+    if (!dto) throw new Error('Missing First Feature DTO fence');
+
+    const malformed = dto.replace('name =', 'name = )');
+    expect(malformed).not.toBe(dto);
+    expect(semanticDiagnostics(page, malformed).join('\n')).toContain('Expression expected.');
+  });
+
   it('imports only symbols resolved from the public HTTP entry point', () => {
     // Given
     const exportedNames = exportedHttpNames();

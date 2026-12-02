@@ -92,8 +92,11 @@ export function semanticDiagnostics(relativePath, sourceText) {
   };
 
   const program = createProgram([sourcePath], options, host);
+  const snippet = program.getSourceFile(sourcePath);
+  if (!snippet) throw new Error(`Missing virtual HTTP snippet: ${sourcePath}`);
 
-  return getPreEmitDiagnostics(program)
+  // Resolve imports against the full program, but diagnose only the guide's code.
+  return getPreEmitDiagnostics(program, snippet)
     .filter((diagnostic) => diagnostic.category === DiagnosticCategory.Error && diagnostic.file?.fileName === sourcePath)
     .map((diagnostic) => {
       const message = flattenDiagnosticMessageText(diagnostic.messageText, '\n');
