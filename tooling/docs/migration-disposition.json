@@ -1,0 +1,6 @@
+{
+  "apps/docs/MAINTENANCE.md": "Replace obsolete monorepo operations with independent site CI, framework evidence ownership, and existing-host approval requirements.",
+  "apps/docs/app/docs/[[...slug]]/page.tsx": "Replace sibling-monorepo manifest reads with revision-bound immutable inventory; clarify source versions.",
+  "apps/docs/content/docs/packages/index.mdx": "Add four missing active package guides to discovery index.",
+  "apps/docs/content/docs/packages/meta.json": "Restore diagnostics and persistence to sidebar."
+}

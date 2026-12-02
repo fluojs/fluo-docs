@@ -1,0 +1,41 @@
+name: Independent documentation site
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.21.0'
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '10.4.1'
+      - name: Independent install
+        run: pnpm install --frozen-lockfile
+      - name: Verify inventory and regressions
+        run: pnpm verify
+      - name: Reproduce pinned framework provenance (audit only)
+        run: |
+          revision="$(node -p "require('./apps/docs/framework-source.json').revision")"
+          git init "$RUNNER_TEMP/framework-provenance"
+          git -C "$RUNNER_TEMP/framework-provenance" fetch --depth=1 https://github.com/fluojs/fluo.git "$revision"
+          node tooling/docs/import-framework-source.mjs "$RUNNER_TEMP/framework-provenance" "$revision"
+          git diff --exit-code -- apps/docs/framework-source.json
+      - run: pnpm typecheck
+      - run: pnpm build
+      - run: pnpm package:site
+      - run: node tooling/docs/verify-site-artifact.mjs --require-clean
+      - name: Archive deployable standalone artifact
+        run: tar -C .artifacts/docs-site -czf .artifacts/docs-site.tar.gz .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: docs-site-${{ github.sha }}
+          path: .artifacts/docs-site.tar.gz
+          if-no-files-found: error

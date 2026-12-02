@@ -3,8 +3,7 @@ import { source } from '@/lib/source';
 import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { readFile } from 'node:fs/promises';
-import path from 'node:path';
+import frameworkSource from '@/framework-source.json';
 
 export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
   const params = await props.params;
@@ -16,12 +15,10 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
 
   const MDX = page.data.body;
   const packageName = page.data.package;
-  const packageManifest: { version: string } | undefined = packageName
-    ? JSON.parse(await readFile(
-        path.resolve(process.cwd(), '../../packages', packageName.slice('@fluojs/'.length), 'package.json'),
-        'utf8',
-      ))
+  const packageManifest = packageName
+    ? frameworkSource.packages[packageName as keyof typeof frameworkSource.packages]
     : undefined;
+  if (packageName && !packageManifest) throw new Error(`Unknown source package: ${packageName}`);
 
   return (
     <DocsPage toc={page.data.toc}>
@@ -30,6 +27,10 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
       {packageName && packageManifest && (
         <p className="text-sm text-fd-muted-foreground">
           <code>{packageName}</code> · Source version {packageManifest.version}.
+          {' '}At framework source revision{' '}
+          <a href={`${frameworkSource.repository}/tree/${frameworkSource.revision}`}>
+            {frameworkSource.revision.slice(0, 12)}
+          </a>. This is not the latest published npm version.
           {' '}Check your installed release when following examples.
         </p>
       )}

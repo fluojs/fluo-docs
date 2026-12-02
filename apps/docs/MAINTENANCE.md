@@ -12,9 +12,9 @@ resource lifecycle. The documentation reviewer owns explanation, examples,
 navigation and missing prerequisites. These are review responsibilities, not
 two copies of the same API contract.
 
-Every public root manifest under `packages/` must have one canonical guide with
+Every active public manifest in `framework-source.json` must have one canonical guide with
 its `package: "@fluojs/..."` frontmatter. DI retains its Fundamentals URL.
-`tooling/docs/fixtures/package-guides/*/evidence.json` connects each guide to its
+`../../tooling/docs/fixtures/package-guides/*/evidence.json` connects each guide to its
 owning source, executable tests, compositions, executed commands and unexecuted
 scope. Presence is automated; explanatory quality still requires review against
 `PACKAGE-GUIDE-STANDARD.md`.
@@ -31,23 +31,22 @@ scope. Presence is automated; explanatory quality still requires review against
 
 An internal refactoring may require no prose change. Explain that decision in
 the PR rather than changing a sentence merely to satisfy a filename check.
-CI reports `DOCS_IMPACT` for changed packages and whether their canonical guide
-also changed. It does not pretend that touching a file proves semantic accuracy.
+The framework repository evaluates package-changing PRs and owns execution of
+runtime evidence. Site CI checks page identity and evidence references against
+the pinned framework revision. Touching a file does not prove semantic accuracy.
 
 ## Required checks
 
 ```sh
 pnpm build
 pnpm typecheck
-pnpm docs:examples-check
-pnpm verify:docs
+pnpm verify
 ```
 
-`verify:docs` checks English-only publishing, existing knowledge links, package
-coverage/evidence references, retained bilingual Books, documentation types and
-the production build. The normal tooling CI lanes execute the fixture tests.
-Those lanes install the Bun and Deno versions used by the native examples.
-The existing runtime-floor CI lanes continue to serve their separate purpose.
+`verify` checks English-only publishing, package coverage/evidence references,
+the migrated inventory and navigation, and regression tests. `typecheck` and
+`build` are separate. Bilingual Books, shared contract checks and native
+runtime evidence are owned by the framework repository.
 
 Machine checks do not pin prose or word counts. Do not remove a negative
 regression to make an inaccurate claim pass. If source behavior contradicts its
@@ -56,21 +55,24 @@ defect; a mocked example is not permission to lower the promised guarantee.
 
 ## Build a publication artifact
 
-The latest-Node-24 CI check builds and uploads `docs-site-<commit>` as a preview
+The independent Node 24.21.0 CI check builds and uploads `docs-site-<commit>` as a preview
 artifact. It is an ordinary Next.js standalone server, not an automatic public
 deployment and not an npm package release.
 
 To reproduce locally:
 
 ```sh
-pnpm verify:docs
-pnpm docs:package
-pnpm docs:release-check
+pnpm verify
+pnpm typecheck
+pnpm build
+pnpm package:site
+pnpm smoke
 ```
 
 The artifact is `.artifacts/docs-site/`. Its `docs-site-manifest.json` records
-the source commit, dirty-checkout flag, Node version and all package versions.
-CI runs `docs:release-check --require-clean`: the packaged server must start,
+the site commit, framework source revision, dirty-checkout flag, Node version
+and all source package versions.
+CI runs `node tooling/docs/verify-site-artifact.mjs --require-clean`: the packaged server must start,
 all document routes and internal article links/anchors must resolve, legacy
 URLs must redirect, and search must return canonical English URLs.
 
@@ -80,7 +82,7 @@ ready event and all requests have deadlines. The verifier closes its own server.
 
 ## Release version alignment
 
-Package pages display the version from the source manifest used by the build.
+Package pages display the version from a revision-bound source manifest inventory used by the build.
 This is labeled **Source version**, not “latest published version.” Independent
 package versions must not be collapsed into a fictional framework-wide version.
 
@@ -94,7 +96,7 @@ publication and changelogs; this website workflow does not publish packages.
 
 Public deployment requires the maintainer's explicit authorization and hosting
 target. This repository does not silently choose a hosting account or domain.
-The requested handoff for this increment is a PR, not deployment.
+See the repository README for the existing-host approval and verification procedure.
 
 Run the approved immutable artifact with a supported Node version:
 

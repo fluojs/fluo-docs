@@ -1,0 +1,20 @@
+{
+  "name": "fluo-docs",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.4.1",
+  "engines": { "node": "24.21.0" },
+  "scripts": {
+    "dev": "pnpm --filter @fluo/docs dev",
+    "build": "pnpm --filter @fluo/docs build",
+    "typecheck": "pnpm --filter @fluo/docs typecheck",
+    "start": "pnpm --filter @fluo/docs start",
+    "verify": "node tooling/docs/verify-inventory.mjs && node tooling/docs/verify-package-guides.mjs && node tooling/docs/verify-docs-locale-parity.mjs && node --test tooling/docs/*.test.mjs",
+    "package:site": "node tooling/docs/package-site.mjs",
+    "smoke": "node tooling/docs/verify-site-artifact.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.2",
+    "@types/node": "^22.13.10"
+  }
+}

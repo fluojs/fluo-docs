@@ -10,13 +10,13 @@
     "platform-fastify", "platform-nodejs", "platform-express", "platform-nextjs",
     "platform-bun", "platform-deno", "platform-cloudflare-workers",
     "---Data---",
-    "prisma", "drizzle", "mongoose", "redis", "cache-manager",
+    "persistence", "prisma", "drizzle", "mongoose", "redis", "cache-manager",
     "---Security---",
     "auth", "auth-http", "jwt", "passport", "throttler",
     "---Events and work---",
     "event-bus", "cqrs", "queue", "cron", "microservices", "websockets", "socket-io",
     "---Delivery and operations---",
-    "notifications", "email", "slack", "discord", "metrics", "terminus",
+    "notifications", "email", "slack", "discord", "diagnostics", "metrics", "terminus",
     "---Tools---",
     "cli", "testing", "vite", "studio"
   ]
