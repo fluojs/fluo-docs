@@ -3,6 +3,7 @@
   "apps/docs/app/docs/[[...slug]]/page.tsx": "Replace sibling-monorepo manifest reads with revision-bound immutable inventory; clarify source versions.",
   "apps/docs/content/docs/governance/en-ko-sync.mdx": "Preserve the Book series link at its migrated fluo-books repository path.",
   "apps/docs/content/docs/guides/first-feature.mdx": "Preserve the Book series link at its migrated fluo-books repository path.",
+  "apps/docs/content/docs/guides/messaging-workflows.mdx": "Link the five messaging and workflow Book chapters at their migrated fluo-books repository paths.",
   "apps/docs/content/docs/guides/validation-serialization.mdx": "Preserve the Book request boundaries chapter link at its migrated fluo-books repository path.",
   "apps/docs/content/docs/index.mdx": "Preserve the Book series link at its migrated fluo-books repository path.",
   "apps/docs/content/docs/packages/index.mdx": "Add four missing active package guides to discovery index.",
