@@ -41,14 +41,23 @@ installs that revision's frozen dependencies in a disposable workspace. It
 replaces the historical site and learning fixtures there with **this site's**
 files before running the suites in `tooling/site-contracts`. A missing page,
 unavailable revision, failed install, missing suite or skipped test fails the
-check. No sibling repository, npm latest version or shared `node_modules` is used.
+check. No sibling repository, npm latest version or shared `node_modules` is required.
+
+For tutorial source comparisons the verifier reads `fluo-blog/` from a shallow
+checkout of [fluojs/fluo-examples](https://github.com/fluojs/fluo-examples) `main` and
+prints the resolved commit. It never uses the historical framework examples.
+To check local edits before publishing, run
+`FLUO_EXAMPLES_DIR=/path/to/fluo-examples pnpm verify` from this repository.
+The verifier reads those files without installing or running the examples.
+Run `pnpm install --frozen-lockfile`, `pnpm typecheck` and `pnpm test` in
+the standalone `fluo-blog/` folder to exercise the checkpoints themselves.
 
 The suite compiles actual HTTP guide code fences against the pinned public API,
 checks imports, injection tokens and route/DTO keys, and rejects mutated
 examples. It checks CLI, Express/SSE, Fastify, raw Node, Bun, Workers, OpenAPI,
 Mongoose/transactions, Next.js and mapped-type recipes. It scans site Markdown
 for unsupported decorators, compares tutorial snippets and cumulative edits
-with the tested framework checkpoints, and runs all six site learning fixtures.
+with the standalone FluoBlog checkpoints, and runs all six site learning fixtures.
 The composition fixture compiles the current guide's `src/main.ts` and its
 displayed `welcome` files against public declarations built from the pinned
 packages; the obsolete `registerShutdownSignals` option must produce `TS2353`.

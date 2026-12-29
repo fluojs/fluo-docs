@@ -31,6 +31,17 @@ try {
   assert.equal(gitOutput(workspace, 'rev-parse', 'HEAD').trim(), revision);
   run('pnpm', ['install', '--frozen-lockfile']);
 
+  // Read the standalone sources, never the old examples in the framework pin.
+  if (process.env.FLUO_EXAMPLES_DIR) {
+    process.env.FLUO_EXAMPLES_DIR = resolve(process.env.FLUO_EXAMPLES_DIR);
+  } else {
+    const examples = join(workspace, '.public-examples');
+    run('git', ['-c', 'credential.helper=', 'clone', '--depth=1', '--branch', 'main',
+      'https://github.com/fluojs/fluo-examples.git', examples]);
+    process.env.FLUO_EXAMPLES_DIR = examples;
+    console.log(`GUIDE_EXAMPLES revision=${gitOutput(examples, 'rev-parse', 'HEAD').trim()}`);
+  }
+
   // Replace, never overlay: a page or fixture missing from this site must not
   // resolve to its historical copy. Include edits and new non-ignored files.
   const paths = ['apps/docs', learning, 'tooling/site-contracts', compositionEntry,

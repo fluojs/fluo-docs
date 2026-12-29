@@ -3,16 +3,21 @@ import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 const repoRoot = resolve(import.meta.dirname, '../..');
+const examples = process.env.FLUO_EXAMPLES_DIR;
+if (!examples) {
+  throw new Error('Run pnpm verify:guides or set FLUO_EXAMPLES_DIR to the fluojs/fluo-examples checkout');
+}
+const exampleRoot = resolve(examples, 'fluo-blog');
 
 describe('FluoBlog tutorial source copies', () => {
   const sourceLessons = [
-    'first-route',
-    'dependency-injection',
-    'validation-errors',
-    'testing',
+    ['first-route', 5],
+    ['dependency-injection', 6],
+    ['validation-errors', 5],
+    ['testing', 1],
   ] as const;
 
-  for (const lesson of sourceLessons) {
+  for (const [lesson, count] of sourceLessons) {
     it(`ships the tested checkpoint files for ${lesson}`, () => {
       // Given: the tutorial page identifies its complete source-file examples.
       const page = readFileSync(
@@ -20,9 +25,10 @@ describe('FluoBlog tutorial source copies', () => {
         'utf8',
       );
       const copies = [...page.matchAll(
-        /\{\/\* fluo-tutorial-source: (examples\/fluo-blog\/[^\s]+) \*\/\}\s*\n```[^\n]*\n([\s\S]*?)\n```/g,
+        /\{\/\* fluo-tutorial-source: fluo-examples\/fluo-blog\/([^\s]+) \*\/\}\s*\n```[^\n]*\n([\s\S]*?)\n```/g,
       )];
-      expect(copies.length, `${lesson} must identify its source copies`).toBeGreaterThan(0);
+      expect(copies, `${lesson} must identify all source copies`).toHaveLength(count);
+      expect(new Set(copies.map((copy) => copy[1])).size).toBe(count);
 
       for (const copy of copies) {
         const sourcePath = copy[1];
@@ -32,7 +38,7 @@ describe('FluoBlog tutorial source copies', () => {
         }
 
         // When: the complete snippet is compared with the executable source.
-        const source = readFileSync(join(repoRoot, sourcePath), 'utf8');
+        const source = readFileSync(join(exampleRoot, sourcePath), 'utf8');
 
         // Then: documentation cannot silently diverge from its tested example.
         expect(printedSource.trimEnd(), sourcePath).toBe(source.trimEnd());
@@ -43,7 +49,6 @@ describe('FluoBlog tutorial source copies', () => {
   for (const suffix of ['']) {
     it(`builds every cumulative source state from the starter and ${suffix || 'English'} lesson edits`, () => {
       // Given: the learner begins with the health-only application.
-      const exampleRoot = join(repoRoot, 'examples/fluo-blog');
       const readSources = (checkpoint: string) => {
         const directory = join(exampleRoot, checkpoint, 'src');
         return new Map(
@@ -66,7 +71,7 @@ describe('FluoBlog tutorial source copies', () => {
         );
         // When: complete source-file edits are applied in lesson order.
         for (const copy of page.matchAll(
-          /\{\/\* fluo-tutorial-source: examples\/fluo-blog\/[^/]+\/src\/([^\s]+) \*\/\}\s*\n```[^\n]*\n([\s\S]*?)\n```/g,
+          /\{\/\* fluo-tutorial-source: fluo-examples\/fluo-blog\/[^/]+\/src\/([^\s]+) \*\/\}\s*\n```[^\n]*\n([\s\S]*?)\n```/g,
         )) {
           const path = copy[1];
           const code = copy[2];

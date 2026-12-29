@@ -28,20 +28,20 @@ By the end, you will send real HTTP requests to a Node.js and Fastify server, se
 
 ## One environment, one application
 
-Use Node.js `>=24.0.0 <27`, pnpm **10**, TypeScript, and the Fastify HTTP adapter throughout. From your terminal:
+Use Node.js `>=24.11.0 <27`, pnpm **10.4.1**, TypeScript, and the Fastify HTTP adapter throughout. From your terminal:
 
 ```bash
 node --version
 pnpm --version
 ```
 
-The first command must print a supported Node version, and the second a `10.x` version. Install these prerequisites before the next lesson.
+The first command must print a supported Node version, and the second `10.4.1`. Install these prerequisites before the next lesson.
 
 This introduction has no prior checkpoint and requires no source edits. [Create the app](/docs/tutorial/create-app) establishes the working directory and exact setup commands. Keep that directory for subsequent lessons; do not create a new application at each page.
 
 ## How to follow the code
 
-You edit **one application**, `examples/fluo-blog/00-start`, throughout the course. Paths such as `src/app.ts` are relative to that directory; code titles show the `00-start/` destination. **`src/app.ts` owns `AppModule`**; there is no need to invent `src/app.module.ts`. `src/main.ts` starts Fastify with that module.
+You edit **one application**, `fluo-examples/fluo-blog/00-start`, throughout the course. Paths such as `src/app.ts` are relative to that directory; code titles show the `00-start/` destination. **`src/app.ts` owns `AppModule`**; there is no need to invent `src/app.module.ts`. `src/main.ts` starts Fastify with that module.
 
 The learning app starts with only health routes. Preserve `/health` and `/ready` while adding posts. Unlike the external CLI starter, this focused learning app has no greeting feature. `GET /` is not the health endpoint.
 
@@ -49,9 +49,9 @@ Run requests in a second terminal while the server runs in the first. After edit
 
 ## Checkpoints and recovery
 
-The complete source belongs to [`examples/fluo-blog`](https://github.com/fluojs/fluo/tree/main/examples/fluo-blog). `00-start` is your editable app. Keep `01-first-route`, `02-dependency-injection`, and `03-validation-errors` unchanged as complete comparison and recovery snapshots. You do not switch apps to complete a lesson: you add or replace the named files in `00-start` until its behavior matches the next snapshot.
+The complete source belongs to [`fluo-examples/fluo-blog`](https://github.com/fluojs/fluo-examples/tree/main/fluo-blog). `00-start` is your editable app. Keep `01-first-route`, `02-dependency-injection`, and `03-validation-errors` unchanged as complete comparison and recovery snapshots. You do not switch apps to complete a lesson: you add or replace the named files in `00-start` until its behavior matches the next snapshot.
 
-Repository checkpoint commands run inside a clone of the Fluo repository and use its workspace dependencies. They are not commands for an arbitrary app created by a globally installed CLI. The next lesson makes this distinction explicit rather than assuming an unpublished package release is available.
+Run checkpoint commands in `fluo-examples/fluo-blog/`. The app installs published packages from its own lockfile. Its numbered scripts are specific to this tutorial, not a CLI-generated app.
 
 If a result differs, compare the exact files and root module imports with that lesson's checkpoint before moving on. Do not enable `experimentalDecorators` or `emitDecoratorMetadata` to fix a setup error; this course uses Fluo's standard decorator toolchain.
 

@@ -61,7 +61,7 @@ Next steps:
 
 Two properties of this project matter for everything that follows:
 
-- It is a `generated-app`: a separate project whose `dependencies` are registry ranges (for example `"@fluojs/runtime": "^3.1.1"`), not the fluo repository workspace. Repository examples such as `examples/fluo-blog` use workspace dependencies and their own scripts; do not mix the two.
+- It is a `generated-app`: a separate project whose `dependencies` are registry ranges (for example `"@fluojs/runtime": "^3.1.1"`), not the fluo repository workspace. The standalone [FluoBlog example](https://github.com/fluojs/fluo-examples/tree/main/fluo-blog) also installs published packages but uses its own checkpoint scripts. Keep the two projects separate.
 - The generated lifecycle scripts delegate to the fluo CLI: `dev` runs `fluo dev`, `build` runs `fluo build`, and `start` runs `fluo start`. Those runners default `NODE_ENV` to `development` for dev and `production` for build/start unless you already set it. `test` runs `vitest run` directly.
 
 ## 3. Understand the generated structure

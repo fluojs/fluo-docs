@@ -7,15 +7,15 @@ description: Create posts through a bound and validated DTO, then observe 201, 4
 
 Start after [Dependency injection](/docs/tutorial/dependency-injection). Checkpoint 02 lists posts, looks them up by ID, and returns a resource error for an unknown ID.
 
-Now work in `examples/fluo-blog/00-start`. Add `src/create-post.dto.ts`; replace `src/posts.controller.ts` and `src/posts.service.ts`. Keep `src/post.ts`, `src/post-params.dto.ts`, `src/posts.module.ts`, `src/app.ts`, and `src/main.ts` from checkpoint 02. The complete root registration is repeated below so the new route is not left disconnected.
+Now work in `fluo-examples/fluo-blog/00-start`. Add `src/create-post.dto.ts`; replace `src/posts.controller.ts` and `src/posts.service.ts`. Keep `src/post.ts`, `src/post-params.dto.ts`, `src/posts.module.ts`, `src/app.ts`, and `src/main.ts` from checkpoint 02. The complete root registration is repeated below so the new route is not left disconnected.
 
 Your observable goal is: valid JSON creates post `2` with `201`; an invalid title returns `400` without creating anything; `/posts/999` still returns `404`.
 
 ## 1. Define and bind the input
 
-The example already declares `@fluojs/validation` as a workspace dependency. The root install from [Create the app](/docs/tutorial/create-app) supplies it; do not add an invented registry version.
+The example already declares `@fluojs/validation` in its own `package.json`. The app install from [Create the app](/docs/tutorial/create-app) supplies it; do not add an invented registry version.
 
-{/* fluo-tutorial-source: examples/fluo-blog/03-validation-errors/src/create-post.dto.ts */}
+{/* fluo-tutorial-source: fluo-examples/fluo-blog/03-validation-errors/src/create-post.dto.ts */}
 ```ts title="00-start/src/create-post.dto.ts"
 import { FromBody } from '@fluojs/http';
 import { IsDefined, IsString, MaxLength, MinLength } from '@fluojs/validation';
@@ -54,7 +54,7 @@ These rules do not trim whitespace or sanitize HTML. The API stores the accepted
 
 Replace the whole service, retaining its list and lookup methods:
 
-{/* fluo-tutorial-source: examples/fluo-blog/03-validation-errors/src/posts.service.ts */}
+{/* fluo-tutorial-source: fluo-examples/fluo-blog/03-validation-errors/src/posts.service.ts */}
 ```ts title="00-start/src/posts.service.ts"
 import { NotFoundException } from '@fluojs/http';
 
@@ -90,7 +90,7 @@ The service assigns the ID, then retains the post for subsequent requests in thi
 
 ## 3. Connect the DTO to the POST route
 
-{/* fluo-tutorial-source: examples/fluo-blog/03-validation-errors/src/posts.controller.ts */}
+{/* fluo-tutorial-source: fluo-examples/fluo-blog/03-validation-errors/src/posts.controller.ts */}
 ```ts title="00-start/src/posts.controller.ts"
 import { Inject } from '@fluojs/core';
 import { Controller, Get, HttpCode, Post as PostRoute, RequestDto } from '@fluojs/http';
@@ -131,7 +131,7 @@ export class PostsController {
 
 Keep the feature's controller and provider registration:
 
-{/* fluo-tutorial-source: examples/fluo-blog/03-validation-errors/src/posts.module.ts */}
+{/* fluo-tutorial-source: fluo-examples/fluo-blog/03-validation-errors/src/posts.module.ts */}
 ```ts title="00-start/src/posts.module.ts"
 import { Module } from '@fluojs/core';
 
@@ -147,7 +147,7 @@ export class PostsModule {}
 
 The root application still imports that feature:
 
-{/* fluo-tutorial-source: examples/fluo-blog/03-validation-errors/src/app.ts */}
+{/* fluo-tutorial-source: fluo-examples/fluo-blog/03-validation-errors/src/app.ts */}
 ```ts title="00-start/src/app.ts"
 import { Module } from '@fluojs/core';
 import { HealthModule } from '@fluojs/runtime';
@@ -162,11 +162,11 @@ export class AppModule {}
 
 ## 4. Reject an invalid request first
 
-Stop the previous server, then run from the repository root:
+Stop the previous server, then run from `fluo-examples/fluo-blog/`:
 
 ```bash
-pnpm --filter @fluojs/example-fluo-blog build:00
-pnpm --filter @fluojs/example-fluo-blog start:00
+pnpm build:00
+pnpm start:00
 ```
 
 In the second terminal, send a title that is too short:
@@ -254,13 +254,13 @@ The first request returns `404` with `{"error":{"code":"NOT_FOUND","message":"Po
 Run your existing regression tests now. The next lesson replaces the same request test file with coverage for creation and validation:
 
 ```bash
-pnpm --filter @fluojs/example-fluo-blog exec vitest run 00-start
+pnpm test 00-start
 ```
 
 Expected: your earlier health, list, lookup, and missing-resource tests still pass. The curl checks above exercise the new input boundary now; the next lesson makes those checks repeatable in the request suite.
 
 ## Recovery
 
-Use the [complete validation checkpoint](https://github.com/fluojs/fluo/tree/main/examples/fluo-blog/03-validation-errors). If short titles are accepted, compare the DTO imports and `@RequestDto(CreatePostDto)` registration, then rebuild the server. If `/posts/2` disappears after restarting, that is the documented in-memory behavior: restart restores only post `1`.
+Use the [complete validation checkpoint](https://github.com/fluojs/fluo-examples/tree/main/fluo-blog/03-validation-errors). If short titles are accepted, compare the DTO imports and `@RequestDto(CreatePostDto)` registration, then rebuild the server. If `/posts/2` disappears after restarting, that is the documented in-memory behavior: restart restores only post `1`.
 
 Previous: [Dependency injection](/docs/tutorial/dependency-injection). Next: [Testing the whole feature](/docs/tutorial/testing).

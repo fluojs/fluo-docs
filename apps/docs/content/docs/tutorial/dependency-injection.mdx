@@ -7,13 +7,13 @@ description: Move post storage into a registered service while preserving the fi
 
 Start with the working [first route](/docs/tutorial/first-route). You have proved the shape of `GET /posts`. Now keep that response unchanged, move its data into `PostsService`, and add `GET /posts/:id`.
 
-Work in `examples/fluo-blog/00-start`. Keep your terminal at the repository root. Your app currently matches checkpoint 01. Apply the following edits to this same app; keep the completed snapshots unchanged.
+Work in `fluo-examples/fluo-blog/00-start`. Keep your terminal in `fluo-examples/fluo-blog/`. Your app currently matches checkpoint 01. Apply the following edits to this same app; keep the completed snapshots unchanged.
 
 Keep `src/post.ts` and `src/main.ts` identical to checkpoint 01. They still define the same response type and start Fastify with the local `AppModule`. Add `src/posts.service.ts`, `src/post-params.dto.ts`, and `src/posts.module.ts`; replace `src/posts.controller.ts` and `src/app.ts`.
 
 ## 1. Give the service ownership of posts
 
-{/* fluo-tutorial-source: examples/fluo-blog/02-dependency-injection/src/posts.service.ts */}
+{/* fluo-tutorial-source: fluo-examples/fluo-blog/02-dependency-injection/src/posts.service.ts */}
 ```ts title="00-start/src/posts.service.ts"
 import { NotFoundException } from '@fluojs/http';
 
@@ -44,7 +44,7 @@ The service owns the collection and the lookup rule. Its `NotFoundException` bec
 
 Add the DTO that reads `:id` from the URL:
 
-{/* fluo-tutorial-source: examples/fluo-blog/02-dependency-injection/src/post-params.dto.ts */}
+{/* fluo-tutorial-source: fluo-examples/fluo-blog/02-dependency-injection/src/post-params.dto.ts */}
 ```ts title="00-start/src/post-params.dto.ts"
 import { FromPath } from '@fluojs/http';
 
@@ -58,7 +58,7 @@ export class PostParamsDto {
 
 ## 3. Inject the service into the controller
 
-{/* fluo-tutorial-source: examples/fluo-blog/02-dependency-injection/src/posts.controller.ts */}
+{/* fluo-tutorial-source: fluo-examples/fluo-blog/02-dependency-injection/src/posts.controller.ts */}
 ```ts title="00-start/src/posts.controller.ts"
 import { Inject } from '@fluojs/core';
 import { Controller, Get, RequestDto } from '@fluojs/http';
@@ -91,7 +91,7 @@ export class PostsController {
 
 ## 4. Register the feature, then import it into the app
 
-{/* fluo-tutorial-source: examples/fluo-blog/02-dependency-injection/src/posts.module.ts */}
+{/* fluo-tutorial-source: fluo-examples/fluo-blog/02-dependency-injection/src/posts.module.ts */}
 ```ts title="00-start/src/posts.module.ts"
 import { Module } from '@fluojs/core';
 
@@ -109,7 +109,7 @@ The provider registration lets the container construct `PostsService` for the co
 
 Replace the root composition in `src/app.ts`:
 
-{/* fluo-tutorial-source: examples/fluo-blog/02-dependency-injection/src/app.ts */}
+{/* fluo-tutorial-source: fluo-examples/fluo-blog/02-dependency-injection/src/app.ts */}
 ```ts title="00-start/src/app.ts"
 import { Module } from '@fluojs/core';
 import { HealthModule } from '@fluojs/runtime';
@@ -128,12 +128,12 @@ export class AppModule {}
 
 Replace `00-start/test/app.e2e.test.ts` with this complete file. It retains the first lesson's health/readiness and list checks, and adds lookup and missing-resource checks.
 
-{/* fluo-tutorial-source: examples/fluo-blog/02-dependency-injection/test/app.e2e.test.ts */}
+{/* fluo-tutorial-source: fluo-examples/fluo-blog/02-dependency-injection/test/app.e2e.test.ts */}
 ```ts title="00-start/test/app.e2e.test.ts"
 import { Test } from '@fluojs/testing';
 import { describe, expect, it } from 'vitest';
 
-import { withCleanup } from '../../../../tooling/testing/with-cleanup.js';
+import { withCleanup } from '../../with-cleanup.js';
 import { AppModule } from '../src/app';
 
 describe('FluoBlog module and DI checkpoint', () => {
@@ -206,10 +206,10 @@ describe('FluoBlog module and DI checkpoint', () => {
 
 These tests construct the real `AppModule`, so a missing provider registration or dependency token can fail them. They also exercise URL binding and error responses.
 
-From the repository root:
+From `fluo-examples/fluo-blog/`:
 
 ```bash
-pnpm --filter @fluojs/example-fluo-blog exec vitest run 00-start
+pnpm test 00-start
 ```
 
 All request tests must pass, including the original health and list checks.
@@ -219,8 +219,8 @@ All request tests must pass, including the original health and list checks.
 Stop your running server. Rebuild and restart the same learning app:
 
 ```bash
-pnpm --filter @fluojs/example-fluo-blog build:00
-pnpm --filter @fluojs/example-fluo-blog start:00
+pnpm build:00
+pnpm start:00
 ```
 
 In the second terminal:
@@ -247,6 +247,6 @@ The framework may also include `error.requestId`. Here the route exists but the 
 
 ## Recovery
 
-Use the [complete DI checkpoint](https://github.com/fluojs/fluo/tree/main/examples/fluo-blog/02-dependency-injection). If bootstrap cannot resolve `PostsService`, check both `@Inject(PostsService)` and `PostsModule.providers`. If every posts request is `404`, check that the root `AppModule` imports `PostsModule` and that `start:00` is the process you are running.
+Use the [complete DI checkpoint](https://github.com/fluojs/fluo-examples/tree/main/fluo-blog/02-dependency-injection). If bootstrap cannot resolve `PostsService`, check both `@Inject(PostsService)` and `PostsModule.providers`. If every posts request is `404`, check that the root `AppModule` imports `PostsModule` and that `start:00` is the process you are running.
 
 Previous: [Your first route](/docs/tutorial/first-route). Next: [Validation and errors](/docs/tutorial/validation-errors).
