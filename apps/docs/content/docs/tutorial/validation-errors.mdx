@@ -13,7 +13,7 @@ Your observable goal is: valid JSON creates post `2` with `201`; an invalid titl
 
 ## 1. Define and bind the input
 
-The example already declares `@fluojs/validation` as a workspace dependency. The root install from [Create the app](/docs/tutorial/create-app) supplies it; do not add an invented registry version.
+The example already declares `@fluojs/validation` in its own `package.json`. The app install from [Create the app](/docs/tutorial/create-app) supplies it; do not add an invented registry version.
 
 {/* fluo-tutorial-source: examples/fluo-blog/03-validation-errors/src/create-post.dto.ts */}
 ```ts title="00-start/src/create-post.dto.ts"
@@ -162,11 +162,11 @@ export class AppModule {}
 
 ## 4. Reject an invalid request first
 
-Stop the previous server, then run from the repository root:
+Stop the previous server, then run from `examples/fluo-blog/`:
 
 ```bash
-pnpm --filter @fluojs/example-fluo-blog build:00
-pnpm --filter @fluojs/example-fluo-blog start:00
+pnpm build:00
+pnpm start:00
 ```
 
 In the second terminal, send a title that is too short:
@@ -254,13 +254,13 @@ The first request returns `404` with `{"error":{"code":"NOT_FOUND","message":"Po
 Run your existing regression tests now. The next lesson replaces the same request test file with coverage for creation and validation:
 
 ```bash
-pnpm --filter @fluojs/example-fluo-blog exec vitest run 00-start
+pnpm test 00-start
 ```
 
 Expected: your earlier health, list, lookup, and missing-resource tests still pass. The curl checks above exercise the new input boundary now; the next lesson makes those checks repeatable in the request suite.
 
 ## Recovery
 
-Use the [complete validation checkpoint](https://github.com/fluojs/fluo/tree/main/examples/fluo-blog/03-validation-errors). If short titles are accepted, compare the DTO imports and `@RequestDto(CreatePostDto)` registration, then rebuild the server. If `/posts/2` disappears after restarting, that is the documented in-memory behavior: restart restores only post `1`.
+Use the [complete validation checkpoint](https://github.com/fluojs/examples/tree/main/fluo-blog/03-validation-errors). If short titles are accepted, compare the DTO imports and `@RequestDto(CreatePostDto)` registration, then rebuild the server. If `/posts/2` disappears after restarting, that is the documented in-memory behavior: restart restores only post `1`.
 
 Previous: [Dependency injection](/docs/tutorial/dependency-injection). Next: [Testing the whole feature](/docs/tutorial/testing).

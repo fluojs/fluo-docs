@@ -5,7 +5,7 @@ description: Register a posts controller in AppModule and verify its first HTTP 
 
 ## Goal and starting point
 
-Start after [Create the app](/docs/tutorial/create-app), with dependencies installed and your terminal at the Fluo repository root. Work in `examples/fluo-blog/00-start`. This is the first completed feature checkpoint: `GET /posts` must return `200` and an array containing post `1`.
+Start after [Create the app](/docs/tutorial/create-app), with dependencies installed and your terminal in `examples/fluo-blog/`. Work in `examples/fluo-blog/00-start`. This is the first completed feature checkpoint: `GET /posts` must return `200` and an array containing post `1`.
 
 Extend the same learning app you started in the previous lesson. Leave the completed `01-first-route` snapshot unchanged for comparison. Write every file below into `00-start`.
 
@@ -18,7 +18,7 @@ Replace `00-start/test/app.e2e.test.ts` with this complete file. It preserves th
 import { Test } from '@fluojs/testing';
 import { expect, it } from 'vitest';
 
-import { withCleanup } from '../../../../tooling/testing/with-cleanup.js';
+import { withCleanup } from '../../with-cleanup.js';
 import { AppModule } from '../src/app';
 
 it.each([
@@ -55,10 +55,10 @@ it('lists the initial post when the first route is requested', async () => {
 });
 ```
 
-Run it from the repository root before adding the feature source.
+Run it from `examples/fluo-blog/` before adding the feature source.
 
 ```bash
-pnpm --filter @fluojs/example-fluo-blog exec vitest run 00-start
+pnpm test 00-start
 ```
 
 The health checks pass, but the new posts assertion must fail because it receives `404` instead of `200`. After the implementation below, run the same command and require it to pass.
@@ -144,11 +144,11 @@ await app.listen();
 
 ## 6. Build and make the request
 
-Stop any earlier server with Ctrl+C. From the repository root:
+Stop any earlier server with Ctrl+C. From `examples/fluo-blog/`:
 
 ```bash
-pnpm --filter @fluojs/example-fluo-blog build:00
-pnpm --filter @fluojs/example-fluo-blog start:00
+pnpm build:00
+pnpm start:00
 ```
 
 Keep the server running. In a second terminal:
@@ -167,6 +167,6 @@ This response is your first feature contract. A later service refactor must keep
 
 ## Recovery
 
-Compare your files with the [complete first-route checkpoint](https://github.com/fluojs/fluo/tree/main/examples/fluo-blog/01-first-route). A `404` at `/posts` usually means the wrong checkpoint is running or `PostsController` is missing from `AppModule.controllers`. Rebuild after changing source; `start:00` runs the built file, not a development watcher.
+Compare your files with the [complete first-route checkpoint](https://github.com/fluojs/examples/tree/main/fluo-blog/01-first-route). A `404` at `/posts` usually means the wrong checkpoint is running or `PostsController` is missing from `AppModule.controllers`. Rebuild after changing source; `start:00` runs the built file, not a development watcher.
 
 Previous: [Create the app](/docs/tutorial/create-app). Next: [Dependency injection](/docs/tutorial/dependency-injection).

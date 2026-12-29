@@ -26,7 +26,7 @@ Use this guide when you need bearer tokens, cookie auth, scope-based route prote
 | Strategy execution | `@fluojs/passport` | `AuthStrategy`, `AuthGuard`, `@UseAuth`, `@RequireScopes`, bearer, cookie, and refresh presets |
 | Rate limiting | `@fluojs/throttler` | Login protection, API quotas, Redis-backed distributed buckets |
 | HTTP boundary | `@fluojs/http` | Controllers, guards, request context, route metadata |
-| Runnable example | `examples/auth-jwt-passport` | Token route, protected profile route, e2e-style tests |
+| Runnable example | [`auth-jwt-passport`](https://github.com/fluojs/examples/tree/main/auth-jwt-passport) | Token route, protected profile route, e2e-style tests |
 
 Install only the pieces you need:
 
@@ -345,16 +345,19 @@ When an app sits behind a trusted reverse proxy, opt in to proxy header identity
 
 ## Runnable example
 
-`examples/auth-jwt-passport` demonstrates the official bearer-token path:
+[`auth-jwt-passport`](https://github.com/fluojs/examples/tree/main/auth-jwt-passport) demonstrates the official bearer-token path:
 
 - `POST /auth/token` issues a demo access token.
 - `GET /profile/` requires bearer auth and `profile:read`.
 - `GET /health` and `GET /ready` stay available for runtime checks.
 
-Run it from the repository root:
+Test the standalone app from a fresh checkout:
 
 ```bash
-pnpm vitest run examples/auth-jwt-passport
+git clone https://github.com/fluojs/examples.git
+cd examples/auth-jwt-passport
+pnpm install --frozen-lockfile
+pnpm test
 ```
 
 Recommended reading order:

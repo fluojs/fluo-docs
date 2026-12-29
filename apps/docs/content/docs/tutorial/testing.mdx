@@ -24,7 +24,7 @@ The example's existing `vitest.config.ts` uses `fluoDecoratorsPlugin({ sourceMap
 import { Test } from '@fluojs/testing';
 import { describe, expect, it } from 'vitest';
 
-import { withCleanup } from '../../../../tooling/testing/with-cleanup.js';
+import { withCleanup } from '../../with-cleanup.js';
 import { AppModule } from '../src/app';
 
 describe('FluoBlog request pipeline', () => {
@@ -261,12 +261,12 @@ The input table checks both inclusive limits and failures outside them. Error as
 
 ## 3. Run the checks
 
-From the repository root:
+From `examples/fluo-blog/`:
 
 ```bash
-pnpm --filter @fluojs/example-fluo-blog exec vitest run 00-start/test/app.e2e.test.ts
-pnpm --filter @fluojs/example-fluo-blog test
-pnpm --filter @fluojs/example-fluo-blog typecheck
+pnpm test 00-start/test/app.e2e.test.ts
+pnpm test
+pnpm typecheck
 ```
 
 Expected: the focused suite passes, then all checkpoints' tests pass, and typecheck exits successfully. The reference snapshots also include service tests for direct storage behavior and slice tests for module wiring. Your learning app's request suite checks the combined route, DTO, DI, and error boundaries.
@@ -276,8 +276,8 @@ Expected: the focused suite passes, then all checkpoints' tests pass, and typech
 The request helper does not test the actual Fastify socket or built entrypoint. Stop any older server and run:
 
 ```bash
-pnpm --filter @fluojs/example-fluo-blog build:00
-pnpm --filter @fluojs/example-fluo-blog start:00
+pnpm build:00
+pnpm start:00
 ```
 
 In the second terminal:
@@ -293,6 +293,6 @@ On this fresh process, expect `201` then `200`, both with `{"id":"2","title":"Le
 
 ## Recovery
 
-Compare with the [complete request test file](https://github.com/fluojs/fluo/blob/main/examples/fluo-blog/03-validation-errors/test/app.e2e.test.ts) and [full final checkpoint](https://github.com/fluojs/fluo/tree/main/examples/fluo-blog/03-validation-errors). If tests cannot import framework packages, repeat the repository setup from [Create the app](/docs/tutorial/create-app). If tests pass but curl fails, check the build, running checkpoint, and port rather than changing the test to mock the route.
+Compare with the [complete request test file](https://github.com/fluojs/examples/blob/main/fluo-blog/03-validation-errors/test/app.e2e.test.ts) and [full final checkpoint](https://github.com/fluojs/examples/tree/main/fluo-blog/03-validation-errors). If tests cannot import framework packages, repeat the app setup from [Create the app](/docs/tutorial/create-app). If tests pass but curl fails, check the build, running checkpoint, and port rather than changing the test to mock the route.
 
 Previous: [Validation and errors](/docs/tutorial/validation-errors). Next: [Next steps](/docs/tutorial/next-steps).

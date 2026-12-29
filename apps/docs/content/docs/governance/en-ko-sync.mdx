@@ -16,7 +16,7 @@ authoring policy.
 
 ## Verification
 
-`pnpm docs:sync-check` walks `apps/docs/content/docs` and rejects translated
+`pnpm verify` walks `apps/docs/content/docs` and rejects translated
 website filenames. It does not check translation meaning in repository sources.
 
 The separate platform governance gate checks contract-specific evidence.
@@ -27,14 +27,17 @@ owning repository documents even when these gates pass.
 
 The [three-volume Book series](https://github.com/fluojs/fluo-books/blob/main/book/README.md) is the source for the complete product and pattern learning path. The [short FluoBlog exercise](/docs/tutorial) is a companion for checking the initial HTTP path. Review the entire Korean manuscript first, then translate it into English while preserving chapter/section structure and every code and command block.
 
-Complete source examples use a `fluo-tutorial-source` MDX comment followed by a code fence. The marker names the file under `examples/fluo-blog/`; the website must print that tested file unchanged. Short explanatory excerpts do not carry this marker.
+Complete source examples use a `fluo-tutorial-source` MDX comment followed by a code fence. The marker names the file under [`examples/fluo-blog/`](https://github.com/fluojs/examples/tree/main/fluo-blog); the website must print that tested file unchanged. Short explanatory excerpts do not carry this marker.
 
-From the repository root:
+From the `fluo-docs` root, run `pnpm verify`. To check unpublished example changes, run `FLUO_EXAMPLES_DIR=/path/to/examples pnpm verify` instead. Use the root of the examples checkout, not the app folder.
+
+In the examples checkout, test the checkpoints separately:
 
 ```bash
-pnpm vitest run examples/fluo-blog tooling/governance/verify-platform-consistency-governance.test.ts
-pnpm book:check
-pnpm verify:docs
+cd fluo-blog
+pnpm install --frozen-lockfile
+pnpm typecheck
+pnpm test
 ```
 
 The source-copy test checks shipped code equality, not prose. The example tests check the checkpoints' behavior. Also follow a changed lesson from its stated starting point: these checks cannot prove that an instruction tells a beginner where to put a file.

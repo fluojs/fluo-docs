@@ -48,7 +48,9 @@ the migrated inventory and navigation. Its `verify:guides` step fetches the
 exact framework commit in `framework-source.json`, installs its frozen
 dependencies in a temporary checkout, and tests the site's current MDX and
 learning-path fixtures there. It checks real public HTTP types, recipe and
-decorator boundaries, tutorial source copies and negative mutations. Neither
+decorator boundaries, tutorial source copies and negative mutations. The tutorial comparisons read
+`fluo-blog/` from `fluojs/examples` on `main` or the checkout specified by
+`FLUO_EXAMPLES_DIR`, never the historical framework examples. Neither
 site `typecheck` nor `build` needs the framework checkout. The canonical
 framework contracts and native runtime evidence remain with their owners.
 
