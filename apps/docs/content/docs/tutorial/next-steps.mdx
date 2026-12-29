@@ -5,13 +5,13 @@ description: Verify the completed FluoBlog app and connect its learning boundari
 
 ## Goal and prior checkpoint
 
-Start after [Testing the whole feature](/docs/tutorial/testing). Your editable app is still `examples/fluo-blog/00-start`; its application source now matches the `03-validation-errors` recovery snapshot.
+Start after [Testing the whole feature](/docs/tutorial/testing). Your editable app is still `fluo-examples/fluo-blog/00-start`; its application source now matches the `03-validation-errors` recovery snapshot.
 
 This lesson adds or replaces **no files**. Your goal is to verify the final state, understand what it does not provide, and choose the next guide without mistaking the tutorial for a production application.
 
 ## Verify your own app, not the reference snapshot
 
-Stop the earlier server with Ctrl+C. From `examples/fluo-blog/`:
+Stop the earlier server with Ctrl+C. From `fluo-examples/fluo-blog/`:
 
 ```bash
 pnpm test 00-start
@@ -76,6 +76,6 @@ Keep one failing behavioral test before each new behavior, then make the smalles
 
 ## Recovery and course completion
 
-Compare the files in your `00-start/src` with [the final application source](https://github.com/fluojs/examples/tree/main/fluo-blog/03-validation-errors/src) and your request suite with [the complete tests](https://github.com/fluojs/examples/blob/main/fluo-blog/03-validation-errors/test/app.e2e.test.ts). Copy a needed file's contents into its matching path in `00-start`; do not replace the shared package configuration or change the script target to hide a missing lesson step.
+Compare the files in your `00-start/src` with [the final application source](https://github.com/fluojs/fluo-examples/tree/main/fluo-blog/03-validation-errors/src) and your request suite with [the complete tests](https://github.com/fluojs/fluo-examples/blob/main/fluo-blog/03-validation-errors/test/app.e2e.test.ts). Copy a needed file's contents into its matching path in `00-start`; do not replace the shared package configuration or change the script target to hide a missing lesson step.
 
 Previous: [Testing the whole feature](/docs/tutorial/testing). Next: [Persistence](/docs/guides/persistence). Return to [the course overview](/docs/tutorial).

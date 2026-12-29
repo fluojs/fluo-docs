@@ -44,10 +44,10 @@ unavailable revision, failed install, missing suite or skipped test fails the
 check. No sibling repository, npm latest version or shared `node_modules` is required.
 
 For tutorial source comparisons the verifier reads `fluo-blog/` from a shallow
-checkout of [fluojs/examples](https://github.com/fluojs/examples) `main` and
+checkout of [fluojs/fluo-examples](https://github.com/fluojs/fluo-examples) `main` and
 prints the resolved commit. It never uses the historical framework examples.
 To check local edits before publishing, run
-`FLUO_EXAMPLES_DIR=/path/to/examples pnpm verify` from this repository.
+`FLUO_EXAMPLES_DIR=/path/to/fluo-examples pnpm verify` from this repository.
 The verifier reads those files without installing or running the examples.
 Run `pnpm install --frozen-lockfile`, `pnpm typecheck` and `pnpm test` in
 the standalone `fluo-blog/` folder to exercise the checkpoints themselves.

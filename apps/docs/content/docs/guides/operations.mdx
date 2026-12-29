@@ -183,7 +183,7 @@ Redis atomic mode requires Redis >=6.2 standalone/single-primary, explicit opt-i
 
 ## Runnable operations example
 
-[`ops-metrics-terminus`](https://github.com/fluojs/examples/tree/main/ops-metrics-terminus) demonstrates:
+[`ops-metrics-terminus`](https://github.com/fluojs/fluo-examples/tree/main/ops-metrics-terminus) demonstrates:
 
 - `GET /metrics` through `MetricsModule.forRoot()`
 - `GET /health` and `GET /ready` through `TerminusModule.forRoot(...)`
@@ -195,8 +195,8 @@ Redis atomic mode requires Redis >=6.2 standalone/single-primary, explicit opt-i
 Test the standalone app from a fresh checkout:
 
 ```bash
-git clone https://github.com/fluojs/examples.git
-cd examples/ops-metrics-terminus
+git clone https://github.com/fluojs/fluo-examples.git
+cd fluo-examples/ops-metrics-terminus
 pnpm install --frozen-lockfile
 pnpm test
 ```

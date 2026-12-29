@@ -5,7 +5,7 @@ description: Protect FluoBlog's HTTP contract with real request-pipeline tests a
 
 ## Goal and prior checkpoint
 
-Start with [Validation and errors](/docs/tutorial/validation-errors) completed. Keep editing `examples/fluo-blog/00-start`, whose application source now matches `03-validation-errors`. This lesson adds no new routes and does not switch to the reference app.
+Start with [Validation and errors](/docs/tutorial/validation-errors) completed. Keep editing `fluo-examples/fluo-blog/00-start`, whose application source now matches `03-validation-errors`. This lesson adds no new routes and does not switch to the reference app.
 
 Your goal is to prove that the same application can list, create, and retrieve posts; reject invalid requests without changing state; return resource errors; and start cleanly for each new application instance. Tests were part of the first route and DI lessons. Now expand that evidence to the full feature.
 
@@ -19,7 +19,7 @@ The example's existing `vitest.config.ts` uses `fluoDecoratorsPlugin({ sourceMap
 
 ## 2. Write the complete request suite
 
-{/* fluo-tutorial-source: examples/fluo-blog/03-validation-errors/test/app.e2e.test.ts */}
+{/* fluo-tutorial-source: fluo-examples/fluo-blog/03-validation-errors/test/app.e2e.test.ts */}
 ```ts title="00-start/test/app.e2e.test.ts"
 import { Test } from '@fluojs/testing';
 import { describe, expect, it } from 'vitest';
@@ -261,7 +261,7 @@ The input table checks both inclusive limits and failures outside them. Error as
 
 ## 3. Run the checks
 
-From `examples/fluo-blog/`:
+From `fluo-examples/fluo-blog/`:
 
 ```bash
 pnpm test 00-start/test/app.e2e.test.ts
@@ -293,6 +293,6 @@ On this fresh process, expect `201` then `200`, both with `{"id":"2","title":"Le
 
 ## Recovery
 
-Compare with the [complete request test file](https://github.com/fluojs/examples/blob/main/fluo-blog/03-validation-errors/test/app.e2e.test.ts) and [full final checkpoint](https://github.com/fluojs/examples/tree/main/fluo-blog/03-validation-errors). If tests cannot import framework packages, repeat the app setup from [Create the app](/docs/tutorial/create-app). If tests pass but curl fails, check the build, running checkpoint, and port rather than changing the test to mock the route.
+Compare with the [complete request test file](https://github.com/fluojs/fluo-examples/blob/main/fluo-blog/03-validation-errors/test/app.e2e.test.ts) and [full final checkpoint](https://github.com/fluojs/fluo-examples/tree/main/fluo-blog/03-validation-errors). If tests cannot import framework packages, repeat the app setup from [Create the app](/docs/tutorial/create-app). If tests pass but curl fails, check the build, running checkpoint, and port rather than changing the test to mock the route.
 
 Previous: [Validation and errors](/docs/tutorial/validation-errors). Next: [Next steps](/docs/tutorial/next-steps).

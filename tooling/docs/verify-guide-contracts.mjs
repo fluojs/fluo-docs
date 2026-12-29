@@ -37,7 +37,7 @@ try {
   } else {
     const examples = join(workspace, '.public-examples');
     run('git', ['-c', 'credential.helper=', 'clone', '--depth=1', '--branch', 'main',
-      'https://github.com/fluojs/examples.git', examples]);
+      'https://github.com/fluojs/fluo-examples.git', examples]);
     process.env.FLUO_EXAMPLES_DIR = examples;
     console.log(`GUIDE_EXAMPLES revision=${gitOutput(examples, 'rev-parse', 'HEAD').trim()}`);
   }

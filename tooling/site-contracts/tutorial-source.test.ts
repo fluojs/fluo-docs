@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 const repoRoot = resolve(import.meta.dirname, '../..');
 const examples = process.env.FLUO_EXAMPLES_DIR;
 if (!examples) {
-  throw new Error('Run pnpm verify:guides or set FLUO_EXAMPLES_DIR to the fluojs/examples checkout');
+  throw new Error('Run pnpm verify:guides or set FLUO_EXAMPLES_DIR to the fluojs/fluo-examples checkout');
 }
 const exampleRoot = resolve(examples, 'fluo-blog');
 
@@ -25,7 +25,7 @@ describe('FluoBlog tutorial source copies', () => {
         'utf8',
       );
       const copies = [...page.matchAll(
-        /\{\/\* fluo-tutorial-source: examples\/fluo-blog\/([^\s]+) \*\/\}\s*\n```[^\n]*\n([\s\S]*?)\n```/g,
+        /\{\/\* fluo-tutorial-source: fluo-examples\/fluo-blog\/([^\s]+) \*\/\}\s*\n```[^\n]*\n([\s\S]*?)\n```/g,
       )];
       expect(copies, `${lesson} must identify all source copies`).toHaveLength(count);
       expect(new Set(copies.map((copy) => copy[1])).size).toBe(count);
@@ -71,7 +71,7 @@ describe('FluoBlog tutorial source copies', () => {
         );
         // When: complete source-file edits are applied in lesson order.
         for (const copy of page.matchAll(
-          /\{\/\* fluo-tutorial-source: examples\/fluo-blog\/[^/]+\/src\/([^\s]+) \*\/\}\s*\n```[^\n]*\n([\s\S]*?)\n```/g,
+          /\{\/\* fluo-tutorial-source: fluo-examples\/fluo-blog\/[^/]+\/src\/([^\s]+) \*\/\}\s*\n```[^\n]*\n([\s\S]*?)\n```/g,
         )) {
           const path = copy[1];
           const code = copy[2];

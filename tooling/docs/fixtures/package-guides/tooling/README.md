@@ -13,7 +13,7 @@ The react fixture deliberately does **not** import `react` directly: the
 inside `packages/react` and `packages/studio` dependency contexts), so the
 react fixture covers the runtime-neutral seams (metadata, module registration,
 page catalog, typegen) and leaves direct SSR execution to `packages/react`'s
-own suite (`src/dispatcher-ssr.test.ts`) and the [standalone React SSR example](https://github.com/fluojs/examples/tree/main/react-stable-ssr).
+own suite (`src/dispatcher-ssr.test.ts`) and the [standalone React SSR example](https://github.com/fluojs/fluo-examples/tree/main/react-stable-ssr).
 
 ## File manifest
 
